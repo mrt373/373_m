@@ -3,6 +3,8 @@ import { Flower } from "lucide-react";
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import { useRouter, usePathname } from "@/src/navigation";
+import { motion, useMotionValueEvent, useScroll } from "framer-motion";
+import { useState } from "react";
 
 export default function Header() {
   const router = useRouter();
@@ -12,13 +14,30 @@ export default function Header() {
   const currentLocale = params.locale as string;
 
   const toggleLanguage = () => {
-    // 次の言語を決定
     const nextLocale = currentLocale === "en" ? "ja" : "en";
 
     router.replace(pathname, { locale: nextLocale, scroll: false });
   };
+
+  // ヘッダーを隠すモーション
+  const { scrollY } = useScroll();
+  const [hidden, setHidden] = useState(false);
+
+  useMotionValueEvent(scrollY, "change", (current) => {
+    const previous = scrollY.getPrevious() ?? 0;
+    if (current > previous && current > 150) {
+      setHidden(true);
+    } else {
+      setHidden(false);
+    }
+  });
+
   return (
-    <header className="sticky top-6 z-50 mx-auto w-full max-w-6xl px-6 font-neo">
+    <motion.header
+      className="sticky top-6 z-50 mx-auto w-full max-w-6xl px-6 font-neo"
+      animate={{ y: hidden ? "-150%" : "0%" }}
+      transition={{ duration: 0.3, ease: "easeInOut" }}
+    >
       {/* メインのヘッダーコンテナ */}
       <div className="flex items-center justify-between border-4 border-neo-black bg-white p-4 shadow-[8px_8px_0px_0px_rgba(0,0,0,1)]">
         {/* 左側：ロゴエリア */}
@@ -66,6 +85,6 @@ export default function Header() {
           </div>
         </div>
       </div>
-    </header>
+    </motion.header>
   );
 }

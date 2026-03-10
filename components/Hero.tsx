@@ -1,4 +1,36 @@
+"use client";
+import { motion, Variants } from "framer-motion";
+
 export default function Hero() {
+  const FirstName = "MINAMI";
+  const LastName = "MORITA";
+
+  // 親要素：子供たち（文字）を 0.05秒ずつずらして登場させる
+  const containerVariants: Variants = {
+    hidden: { opacity: 0 },
+    visible: {
+      opacity: 1,
+      transition: {
+        staggerChildren: 0.09, // 少しゆっくりめに弾けさせる
+        delayChildren: 0.4,
+      },
+    },
+  };
+
+  // 子要素：1文字ずつの動き（下から跳ねる！）
+  const letterVariants: Variants = {
+    hidden: { y: 100, opacity: 0 },
+    visible: {
+      y: 0,
+      opacity: 1,
+      transition: {
+        type: "spring",
+        damping: 12,
+        stiffness: 200,
+      },
+    },
+  };
+
   return (
     // 親コンテナに relative と overflow-hidden を設定
     <section className="relative h-full w-full  bg-white font-neo">
@@ -34,28 +66,56 @@ export default function Hero() {
       </div>
 
       {/* --- メインコンテンツ (z-10) --- */}
-      <div className="relative z-10 flex h-screen flex-col items-center justify-center py-20">
+      <motion.div
+        className="relative z-10 flex h-screen flex-col items-center justify-center py-20"
+        variants={containerVariants}
+        initial="hidden"
+        animate="visible"
+      >
         {/* CREATIVE DEVELOPER タグ */}
-        <div className="relative mb-6">
+        <motion.div
+          className="relative mb-6"
+          initial={{ scale: 0, rotate: -10 }}
+          animate={{ scale: 1, rotate: -1 }}
+          transition={{ type: "spring", delay: 1 }}
+        >
           <div className="absolute inset-0 translate-x-1 translate-y-1 bg-black" />
           <div className="relative border-2 border-black bg-neo-pink px-6 py-1 -rotate-1">
-            <span className="text-sm font-bold tracking-widest text-white uppercase">
+            <div className="text-sm font-bold tracking-widest text-white uppercase">
               I&apos;m engineer
-            </span>
+            </div>
           </div>
-        </div>
+        </motion.div>
 
         {/* 名前セクション */}
         <div className="flex flex-col items-center leading-[0.85] tracking-tighter text-center">
-          <h1 className=" font-black text-neo-black">MINAMI</h1>
+          <h1 className=" font-black text-neo-black">
+            {FirstName.split("").map((char, i) => (
+              <motion.span
+                key={i}
+                variants={letterVariants}
+                className="inline-block"
+              >
+                {char}
+              </motion.span>
+            ))}
+          </h1>
           <h1
             className="relative  font-black text-neo-orange "
             style={{ textShadow: "8px 8px 0px var(--neo-pink-muted)" }}
           >
-            MORITA
+            {LastName.split("").map((char, i) => (
+              <motion.span
+                key={i}
+                variants={letterVariants}
+                className="inline-block"
+              >
+                {char}
+              </motion.span>
+            ))}
           </h1>
         </div>
-      </div>
+      </motion.div>
     </section>
   );
 }
