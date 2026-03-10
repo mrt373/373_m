@@ -1,0 +1,60 @@
+{
+  "AboutSection": {
+    "greeting": "Hello!",
+    "name": "I'm Minami",
+    "description": "営業事務からエンジニアへと転身し、日本でキャリアをスタート。その後、家族の転勤に伴いアメリカへ渡りました。環境の変化を楽しみながら、お菓子作り、語学学習、開発スキルを磨いています。エンジニアとして再スタートするため、現在就職活動中です。",
+    "stats": {
+      "pivot_value": "1 year",
+      "pivot_label": "Career Pivot",
+      "toeic_value": "715",
+      "toeic_label": "TOEIC"
+    }
+  },
+  "ContactSection": {
+    "title_main": "GET IN TOUCH!",
+    "title_sub": "お問い合わせ",
+    "message_top": "現在、新しいチャンスを探しています！\nお気軽にご連絡ください。",
+    "message_sub": "I'm currently looking for new opportunities!",
+    "button_default": "SAY HELLO!",
+    "button_copied": "COPIED My Email!!",
+    "hint_default": "クリックしてコピー",
+    "hint_copied": "コピー完了！"
+  },
+  "ToolkitSection": {
+    "title": "スキル",
+    "react": {
+      "title": "REACT",
+      "description": "効率的で拡張性の高いコンポーネントベースのUI構築を得意としています。"
+    },
+    "nextjs": {
+      "title": "NEXT.JS",
+      "description": "App Routerを活用したフルスタックなWebアプリケーション開発の核です。"
+    },
+    "typescript": {
+      "title": "TYPESCRIPT",
+      "description": "型安全なコードにより、バグを未然に防ぎ、保守性の高い開発を実現します。"
+    }
+  },
+  "ProjectsSection": {
+    "title_1": "Selected",
+    "title_2": "Projects",
+    "intro": "React, Next.js, そして TypeScript を駆使した、 Web 開発。",
+    "projects": {
+      "whatbuy": {
+        "title": "WHATBUY",
+        "description": "現代の家庭に向けた在庫管理アプリ。React Native と Supabase で構築されています。",
+        "cta": "プロジェクトを見る"
+      },
+      "travel_ai": {
+        "title": "Comming Soon1",
+        "description": "Comming Soon1",
+        "cta": "Comming Soon1"
+      },
+      "health_pulse": {
+        "title": "Comming Soon2",
+        "description": "Comming Soon2",
+        "cta": "Comming Soon"
+      }
+    }
+  }
+}

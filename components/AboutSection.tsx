@@ -1,6 +1,15 @@
 import Image from "next/image";
+import { getTranslations } from "next-intl/server";
 
-export default function AboutSection() {
+// locale を受け取る型定義
+interface AboutSectionProps {
+  locale: string;
+}
+
+export default async function AboutSection({ locale }: AboutSectionProps) {
+  // 2. locale を明示的に渡して翻訳関数を生成
+  const t = await getTranslations({ locale, namespace: "AboutSection" });
+
   return (
     // justify-center を追加して、中身を中央に寄せます
     <section
@@ -35,32 +44,33 @@ export default function AboutSection() {
         <div className="z-20 flex flex-col justify-center space-y-8 font-neo text-center md:text-left">
           <div className="space-y-4">
             <h2 className="text-6xl font-black leading-[0.9] text-neo-black uppercase md:text-8xl">
-              Hello!
+              {t("greeting")}
               <br />
-              <span className="text-neo-pink">I&apos;m Minami</span>
+              <span className="text-neo-pink">{t("name")}</span>
             </h2>
             <p className="max-w-md text-lg font-bold leading-relaxed text-neo-black">
-              営業事務からエンジニアへと転身し、日本でキャリアをスタート。
-              <br></br>その後、家族の転勤に伴いアメリカへ渡りました。
-              環境の変化を楽しみながら、お菓子作り、語学学習、開発スキルを学んでいます。
-              <br></br>
-              エンジニアとして再スタートするため就職活動中です。
-              <br />
+              {t("description")}
             </p>
           </div>
 
           {/* 統計ボックス */}
           <div className="flex justify-center gap-6 md:justify-start">
             <div className="relative flex h-28 w-28 flex-col items-center justify-center border-4 border-neo-black bg-neo-yellow shadow-neo">
-              <span className="text-3xl font-black italic">1 year</span>
+              <span className="text-3xl font-black italic">
+                {t("stats.pivot_value")}
+              </span>
               <span className="text-[10px] font-bold uppercase">
-                Career Pivot
+                {t("stats.pivot_label")}
               </span>
             </div>
 
             <div className="relative flex h-28 w-28 flex-col items-center justify-center border-4 border-neo-black bg-neo-blue shadow-neo">
-              <span className="text-3xl font-black italic">715</span>
-              <span className="text-[10px] font-bold uppercase">TOEIC</span>
+              <span className="text-3xl font-black italic">
+                {t("stats.toeic_value")}
+              </span>
+              <span className="text-[10px] font-bold uppercase">
+                {t("stats.toeic_label")}
+              </span>
             </div>
           </div>
         </div>

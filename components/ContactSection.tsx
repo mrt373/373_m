@@ -1,8 +1,10 @@
 "use client";
 import { Mail, Star, Heart, Sparkles } from "lucide-react";
 import { useState } from "react";
+import { useTranslations } from "next-intl";
 
 export default function ContactSection() {
+  const t = useTranslations("ContactSection");
   const [copied, setCopied] = useState(false);
   const email = "373wml@gmail.com";
 
@@ -29,15 +31,15 @@ export default function ContactSection() {
     >
       <Star
         className="absolute left-10 top-10 text-neo-pink-muted rotate-12"
-        size={48}
+        size={200}
       />
       <Heart
         className="absolute bottom-10 left-20 text-neo-pink-muted -rotate-12"
-        size={32}
+        size={130}
       />
       <Sparkles
         className="absolute bottom-20 right-10 text-neo-blue-muted"
-        size={40}
+        size={150}
       />
 
       <div className="relative z-10 mb-12 text-center">
@@ -50,20 +52,16 @@ export default function ContactSection() {
             TOUCH!
           </span>
         </h2>
-        <p className="mt-2 text-2xl font-black uppercase">お問い合わせ</p>
+        <p className="mt-2 text-2xl font-black uppercase">{t("title_sub")}</p>
       </div>
 
       <div className="relative z-10 mx-auto mb-10 max-w-2xl border-4 border-neo-black bg-white p-8 shadow-neo-lg">
         <div className="space-y-4">
           <p className="text-2xl font-black leading-tight text-neo-black md:text-3xl">
-            I&apos;m currently looking for new opportunities!
-            <br />
-            Feel free to reach out.
+            {t("message_top")}
           </p>
           <div className="h-1.5 w-16 bg-neo-pink" />
-          <p className="text-lg font-bold text-neo-black">
-            現在就職活動中です。 お気軽にご連絡ください！
-          </p>
+          <p className="text-lg font-bold text-neo-black">{t("message_sub")}</p>
         </div>
 
         {/* 吹き出しのしっぽ部分 */}
@@ -82,11 +80,11 @@ export default function ContactSection() {
           <Mail size={40} className="text-white" />
           <div className="flex flex-col items-start leading-none">
             <span className="text-3xl font-black text-white uppercase">
-              {copied ? "COPIED My Email!!" : "SAY HELLO!"}
+              {copied ? t("button_copied") : t("button_default")}
             </span>
             {/* 補足テキストを入れるとより親切です */}
             <span className="text-xs font-bold text-neo-black mt-1">
-              {copied ? "コピー完了！" : "クリックしてコピー"}
+              {copied ? t("hint_copied") : t("hint_default")}
             </span>
           </div>
         </button>

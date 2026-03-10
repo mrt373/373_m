@@ -1,19 +1,7 @@
-import Hero from "@/components/Hero";
-import AboutSection from "@/components/AboutSection";
-import ToolkitSection from "@/components/ToolkitSection";
-import ProjectsSection from "@/components/ProjectsSection";
-import ContactSection from "@/components/ContactSection";
+// src/app/page.tsx (※[locale]フォルダの外に置いてください)
+import { redirect } from "next/navigation";
 
-export default function Home() {
-  return (
-    <div>
-      <main>
-        <Hero />
-        <AboutSection />
-        <ToolkitSection />
-        <ProjectsSection />
-        <ContactSection />
-      </main>
-    </div>
-  );
+export default function RootPage() {
+  // アクセスが来たら、即座にデフォルト言語の /ja へ飛ばす
+  redirect("/ja");
 }

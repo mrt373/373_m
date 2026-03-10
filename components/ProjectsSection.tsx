@@ -1,74 +1,63 @@
+import { getTranslations } from "next-intl/server";
 import Image from "next/image";
 
-export default function ProjectsSection() {
+interface ProjectsSectionProps {
+  locale: string;
+}
+
+export default async function ProjectsSection({
+  locale,
+}: ProjectsSectionProps) {
+  const t = await getTranslations({ locale, namespace: "ProjectsSection" });
+
   const projects = [
     {
-      title: "WHATBUY",
-      description:
-        "Inventory management for modern households. Built with React Native and Supabase.",
+      title: t("projects.whatbuy.title"),
+      description: t("projects.whatbuy.description"),
       tags: ["React Native", "Supabase"],
-      cta: "VIEW PROJECT",
+      cta: t("projects.whatbuy.cta"),
       color: "var(--neo-orange)",
-      image: "/project1.jpg", // ダミー画像パス
+      image: "/NoImage.png",
     },
     {
-      title: "TRAVEL PLANNER AI",
-      description:
-        "Intelligent itinerary generator using AI to suggest hidden gems.",
-      tags: ["React", "OpenAI"],
-      cta: "EXPLORE NOW",
+      title: t("projects.travel_ai.title"),
+      description: t("projects.travel_ai.description"),
+      tags: ["xx", "xx"],
+      cta: t("projects.travel_ai.cta"),
       color: "var(--neo-yellow)",
-      image: "/project2.jpg",
+      image: "/NoImage.png",
     },
     {
-      title: "HEALTH PULSE",
-      description:
-        "Secure health monitoring app that synchronizes with wearable devices.",
-      tags: ["TypeScript", "Node.js"],
-      cta: "VIEW PROJECT",
+      title: t("projects.health_pulse.title"),
+      description: t("projects.health_pulse.description"),
+      tags: ["xx", "xx"],
+      cta: t("projects.health_pulse.cta"),
       color: "var(--neo-blue)",
-      image: "/project3.jpg",
+      image: "/NoImage.png",
     },
   ];
 
   return (
     <section className="mx-auto max-w-6xl px-6 py-24 font-neo">
-      {/* セクションタイトル */}
       <div className="mb-16">
         <h2 className="text-7xl font-black leading-none tracking-tighter text-neo-black md:text-9xl uppercase">
-          Selected
+          {t("title_1")}
           <br />
-          <span className="text-neo-orange">Projects</span>
+          <span className="text-neo-orange">{t("title_2")}</span>
         </h2>
-        <p className="mt-8 text-lg font-bold">
-          High-energy web development powered by{" "}
-          <span className="bg-neo-yellow px-2 border-2 border-neo-black">
-            React
-          </span>
-          ,{" "}
-          <span className="bg-neo-pink px-2 border-2 border-neo-black text-white">
-            Next.js
-          </span>
-          , and{" "}
-          <span className="bg-neo-blue px-2 border-2 border-neo-black">
-            TypeScript
-          </span>
-          .
-        </p>
+        <p className="mt-8 text-lg font-bold">{t("intro")}</p>
       </div>
 
-      {/* プロジェクトグリッド */}
       <div
         className="grid grid-cols-1 gap-12 md:grid-cols-2 lg:grid-cols-3"
         id="work"
       >
-        {projects.map((project, index) => (
+        {projects.map((project) => (
           <div
             key={project.title}
             className="group relative flex flex-col border-4 border-neo-black bg-white transition-transform hover:-translate-x-1 hover:-translate-y-1"
             style={{ boxShadow: `10px 10px 0px 0px ${project.color}` }}
           >
-            {/* 画像エリア */}
             <div className="relative h-64 border-b-4 border-neo-black bg-neo-gray/10 overflow-hidden">
               <Image
                 src={project.image}
@@ -78,7 +67,6 @@ export default function ProjectsSection() {
               />
             </div>
 
-            {/* コンテンツエリア */}
             <div className="flex flex-1 flex-col p-6">
               <h3 className="text-3xl font-black leading-none tracking-tighter uppercase mb-4">
                 {project.title}
@@ -87,7 +75,6 @@ export default function ProjectsSection() {
                 {project.description}
               </p>
 
-              {/* タグ */}
               <div className="mb-8 flex flex-wrap gap-2">
                 {project.tags.map((tag) => (
                   <span
@@ -99,9 +86,8 @@ export default function ProjectsSection() {
                 ))}
               </div>
 
-              {/* CTAボタン (下端に固定) */}
               <button
-                className="mt-auto flex items-center justify-center gap-2 border-4 border-neo-black py-3 text-sm font-black uppercase transition-all active:translate-x-1 active:translate-y-1 active:shadow-none"
+                className="mt-auto flex items-center justify-center gap-2 border-4 border-neo-black py-3 text-sm font-black uppercase transition-all active:translate-x-1 active:translate-y-1 active:shadow-none cursor-pointer"
                 style={{
                   backgroundColor: project.color,
                   boxShadow: "4px 4px 0px 0px var(--neo-black)",

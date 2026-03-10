@@ -1,22 +1,29 @@
 import { Code2, Compass, Cpu } from "lucide-react";
+import { getTranslations } from "next-intl/server";
 
-export default function ToolkitSection() {
+interface ToolkitSection {
+  locale: string;
+}
+
+export default async function ToolkitSection({ locale }: ToolkitSection) {
+  const t = await getTranslations({ locale, namespace: "ToolkitSection" });
+
   const tools = [
     {
-      title: "REACT",
-      description: "Building scalable components with maximum efficiency.",
+      title: t("react.title"),
+      description: t("react.description"),
       icon: <Code2 className="text-neo-orange" size={32} />,
       shadowColor: "var(--neo-orange)",
     },
     {
-      title: "NEXT.JS",
-      description: "The core of my full-stack web applications.",
+      title: t("nextjs.title"),
+      description: t("nextjs.description"),
       icon: <Compass className="text-neo-pink" size={32} />,
       shadowColor: "var(--neo-pink)",
     },
     {
-      title: "TYPESCRIPT",
-      description: "Type-safe code that never fails under pressure.",
+      title: t("typescript.title"),
+      description: t("typescript.description"),
       icon: <Cpu className="text-neo-yellow" size={32} />,
       shadowColor: "var(--neo-yellow)",
     },
@@ -28,7 +35,7 @@ export default function ToolkitSection() {
       <div className="mb-12 flex items-center gap-4">
         <div className="h-6 w-12 border-4 border-neo-black bg-neo-orange" />
         <h2 className="text-4xl font-black uppercase tracking-tight text-neo-black">
-          My Toolkit
+          {t("title")}
         </h2>
       </div>
 
@@ -39,7 +46,6 @@ export default function ToolkitSection() {
             key={tool.title}
             className="group relative border-4 border-neo-black bg-white p-8 transition-transform hover:-translate-x-1 hover:-translate-y-1"
             style={{
-              // インラインスタイルで各カード固有の影の色を指定
               boxShadow: `8px 8px 0px 0px ${tool.shadowColor}`,
             }}
           >

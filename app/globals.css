@@ -58,7 +58,7 @@
 
 @layer base {
   h1 {
-    @apply text-[7vw] md:text-[7rem];
+    @apply text-[13vw] leading-[0.9] md:text-[7rem] font-black uppercase tracking-tighter;
   }
 }
 
