@@ -1,0 +1,80 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+
+  /* スクショのカラーコード */
+  --neo-black: #1a1a1a;
+  --neo-white: #ffffff;
+  --neo-pink: #ff007a;
+  --neo-yellow: #ffd600;
+  --neo-orange: #ff6b00;
+  --neo-gray: #4b5563;
+  --neo-blue: #00e0ff;
+  /* RGB形式（mutedカラー作成用） */
+  --neo-yellow-rgb: 255 214 0;
+  --neo-pink-rgb: 255 0 122;
+  --neo-blue-rgb: 0 224 255;
+
+  /* Mutedカラー（背景の図形用） */
+  --neo-yellow-muted: rgb(var(--neo-yellow-rgb) / 0.3);
+  --neo-pink-muted: rgb(var(--neo-pink-rgb) / 0.3);
+  --neo-blue-muted: rgb(var(--neo-blue-rgb) / 0.3);
+
+  /* ネオ・ブルータリズム用の影 */
+  --neo-shadow: 4px 4px 0px 0px var(--neo-black);
+  --neo-shadow-lg: 8px 8px 0px 0px var(--neo-black);
+
+  /* 重要：Next.jsの layout.tsx で定義した変数と紐付け */
+  --font-main: var(--font-archivo-black);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+
+  /* Tailwindクラスとして登録 */
+  --font-neo: var(--font-main);
+  --color-neo-black: var(--neo-black);
+  --color-neo-white: var(--neo-white);
+  --color-neo-pink: var(--neo-pink);
+  --color-neo-yellow: var(--neo-yellow);
+  --color-neo-orange: var(--neo-orange);
+  --color-neo-gray: var(--neo-gray);
+  --color-neo-blue: var(--neo-blue);
+
+  /* 背景図形用の薄い色 */
+  --color-neo-yellow-muted: var(--neo-yellow-muted);
+  --color-neo-pink-muted: var(--neo-pink-muted);
+  --color-neo-blue-muted: var(--neo-blue-muted);
+
+  /* シャドウ */
+  --shadow-neo: var(--neo-shadow);
+  --shadow-neo-lg: var(--neo-shadow-lg);
+}
+
+@layer base {
+  h1 {
+    @apply text-[13vw] leading-[0.9] md:text-[7rem] font-black uppercase tracking-tighter;
+  }
+}
+
+/* その他のスタイル */
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-main);
+  letter-spacing: -0.02em;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* ヘッダーで隠れないように、スクロールの着地点を調整する設定 */
+[id] {
+  scroll-margin-top: 150px; /* ヘッダーの高さに合わせて調整 */
+}
