@@ -23,6 +23,9 @@ export async function generateMetadata({
         ? "森田 みなみ | ポートフォリオ"
         : "Minami Morita | Portfolio",
     description: "Front-end Engineer based in Utah",
+    icons: {
+      icon: "/icon.svg",
+    },
   };
 }
 

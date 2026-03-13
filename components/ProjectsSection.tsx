@@ -1,5 +1,6 @@
 import { getTranslations } from "next-intl/server";
 import Image from "next/image";
+import { ScrollRevealContainer, ScrollRevealItem } from "./ScrollReveal";
 
 interface ProjectsSectionProps {
   locale: string;
@@ -22,7 +23,7 @@ export default async function ProjectsSection({
     {
       title: t("projects.travel_ai.title"),
       description: t("projects.travel_ai.description"),
-      tags: ["xx", "xx"],
+      tags: ["aa", "bb"],
       cta: t("projects.travel_ai.cta"),
       color: "var(--neo-yellow)",
       image: "/NoImage.png",
@@ -30,7 +31,7 @@ export default async function ProjectsSection({
     {
       title: t("projects.health_pulse.title"),
       description: t("projects.health_pulse.description"),
-      tags: ["xx", "xx"],
+      tags: ["cc", "dd"],
       cta: t("projects.health_pulse.cta"),
       color: "var(--neo-blue)",
       image: "/NoImage.png",
@@ -38,7 +39,7 @@ export default async function ProjectsSection({
   ];
 
   return (
-    <section className="mx-auto max-w-6xl px-6 py-24 font-neo">
+    <ScrollRevealContainer className="mx-auto max-w-6xl px-6 py-24 font-neo">
       <div className="mb-16">
         <h2 className="text-7xl font-black leading-none tracking-tighter text-neo-black md:text-9xl uppercase">
           {t("title_1")}
@@ -47,13 +48,12 @@ export default async function ProjectsSection({
         </h2>
         <p className="mt-8 text-lg font-bold">{t("intro")}</p>
       </div>
-
       <div
         className="grid grid-cols-1 gap-12 md:grid-cols-2 lg:grid-cols-3"
         id="work"
       >
         {projects.map((project) => (
-          <div
+          <ScrollRevealItem
             key={project.title}
             className="group relative flex flex-col border-4 border-neo-black bg-white transition-transform hover:-translate-x-1 hover:-translate-y-1"
             style={{ boxShadow: `10px 10px 0px 0px ${project.color}` }}
@@ -96,9 +96,9 @@ export default async function ProjectsSection({
                 {project.cta}
               </button>
             </div>
-          </div>
+          </ScrollRevealItem>
         ))}
       </div>
-    </section>
+    </ScrollRevealContainer>
   );
 }

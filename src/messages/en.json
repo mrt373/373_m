@@ -5,7 +5,7 @@
     "description": "I pivoted from sales administration to engineering and began my career in Japan. Later, I moved to the United States following a family relocation. While embracing this new environment, I enjoy baking, language learning, and honing my development skills. I am currently seeking new opportunities to restart my career as a software engineer.",
     "stats": {
       "pivot_value": "1 year",
-      "pivot_label": "キャリアチェンジ",
+      "pivot_label": "Career Pivot",
       "toeic_value": "715",
       "toeic_label": "TOEIC"
     }
@@ -56,5 +56,8 @@
         "cta": "VIEW PROJECT"
       }
     }
+  },
+  "HeroSection": {
+    "greeting": "I'm engineer"
   }
 }

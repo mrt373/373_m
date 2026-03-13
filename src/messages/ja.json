@@ -4,8 +4,8 @@
     "name": "I'm Minami",
     "description": "営業事務からエンジニアへと転身し、日本でキャリアをスタート。その後、家族の転勤に伴いアメリカへ渡りました。環境の変化を楽しみながら、お菓子作り、語学学習、開発スキルを磨いています。エンジニアとして再スタートするため、現在就職活動中です。",
     "stats": {
-      "pivot_value": "1 year",
-      "pivot_label": "Career Pivot",
+      "pivot_value": "1 年",
+      "pivot_label": "キャリアチェンジ",
       "toeic_value": "715",
       "toeic_label": "TOEIC"
     }
@@ -56,5 +56,8 @@
         "cta": "Comming Soon"
       }
     }
+  },
+  "HeroSection": {
+    "greeting": "I'm engineer"
   }
 }

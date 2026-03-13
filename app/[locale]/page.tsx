@@ -15,7 +15,7 @@ export default async function Home({ params }: Props) {
       <main>
         <Hero />
         <AboutSection locale={locale} />
-        <ToolkitSection locale={locale} />
+        <ToolkitSection />
         <ProjectsSection locale={locale} />
         <ContactSection />
       </main>

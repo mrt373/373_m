@@ -1,13 +1,14 @@
+"use client";
 import { Code2, Compass, Cpu } from "lucide-react";
-import { getTranslations } from "next-intl/server";
+import { useTranslations } from "next-intl";
+import { ScrollRevealContainer, ScrollRevealItem } from "./ScrollReveal";
 
 interface ToolkitSection {
   locale: string;
 }
 
-export default async function ToolkitSection({ locale }: ToolkitSection) {
-  const t = await getTranslations({ locale, namespace: "ToolkitSection" });
-
+export default function ToolkitSection() {
+  const t = useTranslations("ToolkitSection");
   const tools = [
     {
       title: t("react.title"),
@@ -39,10 +40,9 @@ export default async function ToolkitSection({ locale }: ToolkitSection) {
         </h2>
       </div>
 
-      {/* ツールカード一覧 */}
-      <div className="grid grid-cols-1 gap-10 md:grid-cols-3">
+      <ScrollRevealContainer className="grid grid-cols-1 gap-10 md:grid-cols-3">
         {tools.map((tool) => (
-          <div
+          <ScrollRevealItem
             key={tool.title}
             className="group relative border-4 border-neo-black bg-white p-8 transition-transform hover:-translate-x-1 hover:-translate-y-1"
             style={{
@@ -56,9 +56,9 @@ export default async function ToolkitSection({ locale }: ToolkitSection) {
             <p className="text-sm font-bold leading-relaxed text-neo-gray">
               {tool.description}
             </p>
-          </div>
+          </ScrollRevealItem>
         ))}
-      </div>
+      </ScrollRevealContainer>
     </section>
   );
 }

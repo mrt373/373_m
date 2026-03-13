@@ -47,7 +47,7 @@ export default function Header() {
             <Flower size={24} fill="currentColor" />
           </div>
           <span className="text-xl font-black tracking-tighter text-neo-black md:text-2xl">
-            MINAMI.M
+            M.M
           </span>
         </Link>
 

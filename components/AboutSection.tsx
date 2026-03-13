@@ -1,28 +1,23 @@
 import Image from "next/image";
 import { getTranslations } from "next-intl/server";
 
-// locale を受け取る型定義
 interface AboutSectionProps {
   locale: string;
 }
 
 export default async function AboutSection({ locale }: AboutSectionProps) {
-  // 2. locale を明示的に渡して翻訳関数を生成
   const t = await getTranslations({ locale, namespace: "AboutSection" });
 
   return (
-    // justify-center を追加して、中身を中央に寄せます
     <section
-      className="flex w-full justify-center bg-white py-24 px-6"
+      className="flex w-full justify-center bg-transparent py-24 px-6"
       id="about"
     >
       <div className="flex max-w-6xl flex-col items-center justify-center gap-16 md:flex-row md:items-start">
-        {/* --- 左側：プロフィール写真エリア --- */}
         <div className="relative shrink-0">
-          {/* 背後の黄色い円：サイズを少し調整し、はみ出しすぎないように変更 */}
           <div className="absolute -left-8 -top-8 z-0 h-64 w-64 rounded-full bg-neo-yellow md:h-96 md:w-96" />
 
-          <div className="relative z-10">
+          <div className="relative z-30">
             <div className="absolute inset-0 translate-x-3 translate-y-3 border-4 border-neo-yellow" />
             <div className="absolute inset-0 translate-x-1.5 translate-y-1.5 border-4 border-neo-pink" />
 
@@ -40,7 +35,6 @@ export default async function AboutSection({ locale }: AboutSectionProps) {
           </div>
         </div>
 
-        {/* --- 右側：テキストエリア --- */}
         <div className="z-20 flex flex-col justify-center space-y-8 font-neo text-center md:text-left">
           <div className="space-y-4">
             <h2 className="text-6xl font-black leading-[0.9] text-neo-black uppercase md:text-8xl">
@@ -53,7 +47,6 @@ export default async function AboutSection({ locale }: AboutSectionProps) {
             </p>
           </div>
 
-          {/* 統計ボックス */}
           <div className="flex justify-center gap-6 md:justify-start">
             <div className="relative flex h-28 w-28 flex-col items-center justify-center border-4 border-neo-black bg-neo-yellow shadow-neo">
               <span className="text-3xl font-black italic">
