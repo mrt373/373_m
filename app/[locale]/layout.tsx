@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Analytics } from "@vercel/analytics/next";
 
 import "../../app/globals.css";
 import Header from "@/components/Header";
@@ -51,6 +52,7 @@ export default async function LocaleLayout({
     <html lang={locale}>
       {/* ja 固定ではなく動的に設定 */}
       <body>
+        <Analytics />
         {/* messages を渡すことで、Header や Footer 内の useTranslations が動くようになります */}
         <NextIntlClientProvider locale={locale} messages={messages}>
           <Header />
