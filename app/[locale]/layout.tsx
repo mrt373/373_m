@@ -14,7 +14,7 @@ type Locale = (typeof routing.locales)[number];
 export async function generateMetadata({
   params,
 }: {
-  params: Promise<{ locale: Locale }>;
+  params: Promise<{ locale: string }>;
 }): Promise<Metadata> {
   const { locale } = await params;
   return {
@@ -34,7 +34,7 @@ export default async function LocaleLayout({
   params,
 }: {
   children: React.ReactNode;
-  params: Promise<{ locale: Locale }>;
+  params: Promise<{ locale: string }>;
 }) {
   // 1. URL パラメータから locale を取得 (Next.js 15+ では await が必要)
   const { locale } = await params;
