@@ -1,0 +1,63 @@
+{
+  "AboutSection": {
+    "greeting": "Hello!",
+    "name": "I'm Minami",
+    "description": "I pivoted from sales administration to engineering and began my career in Japan. Later, I moved to the United States following a family relocation. While embracing this new environment, I enjoy baking, language learning, and honing my development skills. I am currently seeking new opportunities to restart my career as a software engineer.",
+    "stats": {
+      "pivot_value": "1 year",
+      "pivot_label": "Career Pivot",
+      "toeic_value": "715",
+      "toeic_label": "TOEIC"
+    }
+  },
+  "ContactSection": {
+    "title_main": "GET IN TOUCH!",
+    "title_sub": "CONTACT",
+    "message_top": "I'm currently looking for new opportunities!\nFeel free to reach out.",
+    "message_sub": "現在、新しいチャンスを探しています！\nお気軽にご連絡ください。",
+    "button_default": "SAY HELLO!",
+    "button_copied": "COPIED My Email!!",
+    "hint_default": "Click to copy",
+    "hint_copied": "Copied!"
+  },
+  "ToolkitSection": {
+    "title": "My Toolkit",
+    "react": {
+      "title": "REACT",
+      "description": "Building scalable, high-performance UI components with maximum efficiency."
+    },
+    "nextjs": {
+      "title": "NEXT.JS",
+      "description": "The backbone of my full-stack applications, leveraging the latest App Router features."
+    },
+    "typescript": {
+      "title": "TYPESCRIPT",
+      "description": "Writing robust, type-safe code to ensure long-term maintainability and reliability."
+    }
+  },
+  "ProjectsSection": {
+    "title_1": "Selected",
+    "title_2": "Projects",
+    "intro": "High-energy web development powered by React, Next.js, and TypeScript.",
+    "projects": {
+      "whatbuy": {
+        "title": "WHATBUY",
+        "description": "Inventory management for modern households. Built with React Native and Supabase.",
+        "cta": "VIEW PROJECT"
+      },
+      "travel_ai": {
+        "title": "Comming Soon1",
+        "description": "Comming Soon1",
+        "cta": "EXPLORE NOW"
+      },
+      "health_pulse": {
+        "title": "Comming Soon",
+        "description": "Comming Soon2",
+        "cta": "VIEW PROJECT"
+      }
+    }
+  },
+  "HeroSection": {
+    "greeting": "I'm engineer"
+  }
+}
